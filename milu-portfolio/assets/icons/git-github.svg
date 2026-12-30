@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="g-git" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="55%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#g-git)" fill-opacity="0.12" stroke="url(#g-git)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="21" cy="20" r="4.5" stroke="url(#g-git)" stroke-width="2.2"/>
+  <circle cx="21" cy="44" r="4.5" stroke="url(#g-git)" stroke-width="2.2"/>
+  <circle cx="43" cy="24" r="4.5" stroke="url(#g-git)" stroke-width="2.2"/>
+  <path d="M21 24.5v15M43 28.5c0 8-14 4-22 11" stroke="url(#g-git)" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSV. — Milu Sara Varghese | Creative Developer</title>
+  <meta
+    name="description"
+    content="Personal developer portfolio of Milu Sara Varghese (MSV.) — Creative Developer, Tech Enthusiast, and AI Explorer."
+  />
+  <meta name="theme-color" content="#08070d" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts: Space Grotesk (headings) & DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Apply saved theme before first paint to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('msv-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        /* localStorage may be unavailable in restricted contexts */
+      }
+    })();
+  </script>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Accessibility skip link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll progress indicator along top edge -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient decorative background layer (aurora orbs + subtle grain) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- =========================================================
+       1. NAVIGATION
+       Sticky floating glass navigation bar with theme toggle
+       and responsive mobile menu drawer.
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary navigation">
+      <!-- Brand logo -->
+      <a href="#home" class="brand" aria-label="MSV Home">
+        <span class="brand__text">MSV</span><span class="brand__dot">.</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#home" class="nav__link is-active">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#experience" class="nav__link">Experience</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <!-- Nav action controls -->
+      <div class="nav__actions">
+        <!-- Dark / Light mode toggle -->
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          aria-pressed="false"
+          title="Switch light / dark theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M12 2.5v2.3M12 19.2v2.3M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 14.3A8.5 8.5 0 0 1 9.7 3.8a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <!-- Mobile hamburger toggle -->
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile slide-down menu panel -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <ul class="mobile-menu__list">
+        <li><a href="#home" class="mobile-menu__link">Home</a></li>
+        <li><a href="#about" class="mobile-menu__link">About</a></li>
+        <li><a href="#skills" class="mobile-menu__link">Skills</a></li>
+        <li><a href="#projects" class="mobile-menu__link">Projects</a></li>
+        <li><a href="#experience" class="mobile-menu__link">Experience</a></li>
+        <li><a href="#contact" class="mobile-menu__link">Contact</a></li>
+      </ul>
+      <div class="mobile-menu__footer">
+        <a href="resume.pdf" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+          Resume Placeholder
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         2. HERO SECTION
+         Signature editorial layout with particle canvas, typing
+         role line, CTAs, social links, and portrait placeholder.
+         ========================================================= -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <!-- Subtle interactive particle constellation canvas -->
+      <canvas id="heroCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero__grid">
+        <!-- Left column: intro copy -->
+        <div class="hero__content reveal">
+          <div class="hero__status" role="note">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to creative collaborations</span>
+          </div>
+
+          <p class="hero__eyebrow">HELLO, I'M</p>
+
+          <h1 class="hero__title" id="hero-title">
+            <span class="text-gradient">MILU SARA</span>
+            <span class="hero__title-line">VARGHESE</span>
+          </h1>
+
+          <!-- Static subtitle for SEO & screen readers + dynamic typing effect -->
+          <p class="hero__tagline">
+            Creative Developer <span class="divider-pipe" aria-hidden="true">|</span>
+            Tech Enthusiast <span class="divider-pipe" aria-hidden="true">|</span>
+            AI Explorer
+          </p>
+
+          <div class="hero__typing" aria-live="polite">
+            <span class="hero__typing-prefix">&gt;_</span>
+            <span id="typedRole">Building thoughtful digital experiences</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero__description">
+            I craft minimalist, expressive web interfaces where thoughtful design meets
+            clean code and curious exploration into artificial intelligence. Driven to
+            turn creative ideas into memorable, human-centered digital products.
+          </p>
+
+          <!-- Primary & secondary calls to action -->
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">
+              <span>View My Work</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--secondary">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <!-- Social icon links (replace placeholder URLs with actual profiles) -->
+          <div class="social-row" aria-label="Social links">
+            <a
+              href="https://github.com/"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile (placeholder link)"
+              title="GitHub — replace with your profile URL"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile (placeholder link)"
+              title="LinkedIn — replace with your profile URL"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
+                <path d="M8 10.5v6M8 7.5v.01M12 16.5v-3.5a2.3 2.3 0 0 1 4.6 0v3.5M12 10.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a
+              href="mailto:hello@example.com"
+              class="social-link"
+              aria-label="Email Milu Sara Varghese (placeholder email)"
+              title="Email — replace with your real address"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6" />
+                <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right column: sculptural portrait placeholder + floating chips -->
+        <div class="hero__visual reveal reveal--delay">
+          <div class="portrait-stage">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-ring portrait-ring--outer" aria-hidden="true"></div>
+            <div class="portrait-card">
+              <!-- Replace src with your own photo (e.g. assets/images/profile.jpg) -->
+              <img
+                src="assets/images/profile-placeholder.svg"
+                alt="Minimalist lavender monogram placeholder for Milu Sara Varghese's portrait"
+                class="portrait-card__img"
+                width="560"
+                height="680"
+              />
+            </div>
+
+            <!-- Subtle floating decorative badges -->
+            <div class="float-badge float-badge--top" aria-hidden="true">
+              <span class="float-badge__dot"></span>
+              <span>Creative Code</span>
+            </div>
+            <div class="float-badge float-badge--bottom" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.5 11.8 8l5.7 1.8L11.8 11.6 10 17.5l-1.8-5.9L2.5 9.8 8.2 8 10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              </svg>
+              <span>AI &times; Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle scroll indicator -->
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue__mouse" aria-hidden="true"></span>
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         3. ABOUT ME
+         Personal narrative, photo placeholder, and info cards.
+         Zero fabricated education or employment claims.
+         ========================================================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title" id="about-title">
+            Driven by curiosity, <span class="text-gradient">shaped by craft.</span>
+          </h2>
+          <p class="section-subtitle">
+            Blending aesthetic sensitivity with technical curiosity to explore what the
+            modern web and intelligent tools can create.
+          </p>
+        </div>
+
+        <div class="about__grid">
+          <!-- Left: personal photograph placeholder -->
+          <div class="about__media reveal">
+            <div class="about-frame">
+              <!-- Replace src with your personal photograph when ready -->
+              <img
+                src="assets/images/about-placeholder.svg"
+                alt="Editorial lavender studio frame placeholder for personal photograph"
+                class="about-frame__img"
+                width="560"
+                height="640"
+                loading="lazy"
+              />
+              <div class="about-frame__caption">
+                <span class="caption-label">Brand Identity</span>
+                <span class="caption-value">MSV. Studio</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: story + structured highlight cards -->
+          <div class="about__content reveal reveal--delay">
+            <p class="about__lead">
+              I'm <strong>Milu Sara Varghese</strong> — a creative developer and tech
+              enthusiast drawn to the intersection of clean engineering, thoughtful visual
+              design, and emerging artificial intelligence.
+            </p>
+            <p class="about__text">
+              I enjoy breaking down complex ideas into intuitive, visually calm interfaces
+              that feel effortless to navigate. Whether experimenting with modern CSS layouts,
+              interactive JavaScript experiences, or exploring how AI can inspire smarter
+              creative workflows, I love learning by building.
+            </p>
+            <p class="about__text">
+              Right now, I'm focused on sharpening my craft in frontend architecture,
+              UI/UX fundamentals, and Python — growing a body of work that balances clarity,
+              performance, and personality.
+            </p>
+
+            <!-- Info cards: Personal Focus, Interests, Goals -->
+            <div class="info-cards">
+              <article class="info-card">
+                <div class="info-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h3 class="info-card__title">Core Focus</h3>
+                <p class="info-card__text">
+                  Modern web interfaces, responsive craftsmanship, and expressive
+                  micro-interactions built on clean fundamentals.
+                </p>
+              </article>
+
+              <article class="info-card">
+                <div class="info-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M12 3.5c2.6 2.3 4 5.2 4 8.5s-1.4 6.2-4 8.5c-2.6-2.3-4-5.2-4-8.5s1.4-6.2 4-8.5ZM3.8 9.5h16.4M3.8 14.5h16.4" stroke="currentColor" stroke-width="1.4" />
+                  </svg>
+                </div>
+                <h3 class="info-card__title">Interests</h3>
+                <p class="info-card__text">
+                  Artificial intelligence, creative coding, minimalist typography,
+                  design systems, and future-facing digital products.
+                </p>
+              </article>
+
+              <article class="info-card info-card--wide">
+                <div class="info-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 19V5l14 4-14 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="info-card__title">Goals &amp; Direction</h3>
+                  <p class="info-card__text">
+                    Continuously deepen full-stack foundations, contribute to impactful
+                    real-world products, and collaborate with teams who value thoughtful
+                    engineering and bold creative curiosity.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SKILLS
+         Interactive spotlight cards with custom SVG icons in
+         assets/icons/ and honest focus tags (no arbitrary % bars).
+         ========================================================= -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Toolkit &amp; Skills</span>
+          <h2 class="section-title" id="skills-title">
+            Technologies &amp; <span class="text-gradient">creative disciplines.</span>
+          </h2>
+          <p class="section-subtitle">
+            The core languages, tools, and areas of exploration I use to design and build
+            modern digital experiences.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal" data-spotlight>
+            <div class="skill-card__top">
+              <img src="assets/icons/html5.svg" alt="" class="skill-card__icon" width="52" height="52" loading="lazy" />
+              <span class="skill-card__tag">Foundation</span>
+            </div>
+            <h3 class="skill-card__title">HTML5</h3>
+            <p class="skill-card__text">
+              Semantic structure, accessible landmarks, clean document outlines, and
+              SEO-friendly markup.
+            </p>
+          </article>
+
+          <article class="skill-card reveal" data-spotlight>
+            <div class="skill-card__top">
+              <img src="assets/icons/css3.svg" alt="" class="skill-card__icon" width="52" height="52" loading="lazy" />
+              <span class="skill-card__tag">Styling</span>
+            </div>
+            <h3 class="skill-card__title">CSS3</h3>
+            <p class="skill-card__text">
+              Responsive Grid &amp; Flexbox layouts, design tokens, fluid typography,
+              glassmorphism, and smooth motion.
+            </p>
+          </article>
+
+          <article class="skill-card reveal" data-spotlight>
+            <div class="skill-card__top">
+              <img src="assets/icons/javascript.svg" alt="" class="skill-card__icon" width="52" height="52" loading="lazy" />
+              <span class="skill-card__tag">Interactivity</span>
+            </div>
+            <h3 class="skill-card__title">JavaScript</h3>
+            <p class="skill-card__text">
+              Vanilla ES6+, DOM manipulation, state persistence, IntersectionObserver
+              animations, and dynamic UI logic.
+            </p>
+          </article>
+
+          <article class="skill-card reveal" data-spotlight>
+            <div class="skill-card__top">
+              <img src="assets/icons/python.svg" alt="" class="skill-card__icon" width="52" height="52" loading="lazy" />
+              <span class="skill-card__tag">Logic &amp; AI</span>
+            </div>
+            <h3 class="skill-card__title">Python</h3>
+            <p class="skill-card__text">
+              Clean scripting, problem solving, data-oriented thinking, and exploring
+              modern AI &amp; automation concepts.
+            </p>
+          </article>
+
+          <article class="skill-card reveal" data-spotlight>
+            <div class="skill-card__top">
+              <img src="assets/icons/git-github.svg" alt="" class="skill-card__icon" width="52" height="52" loading="lazy" />
+              <span class="skill-card__tag">Workflow</span>
+            </div>
+            <h3 class="skill-card__title">Git &amp; GitHub</h3>
+            <p class="skill-card__text">
+              Version control fundamentals, clean commit history, collaborative branching,
+              and open-source workflows.
+            </p>
+          </article>
+
+          <article class="skill-card reveal" data-spotlight>
+            <div class="skill-card__top">
+              <img src="assets/icons/ai.svg" alt="" class="skill-card__icon" width="52" height="52" loading="lazy" />
+              <span class="skill-card__tag">Exploration</span>
+            </div>
+            <h3 class="skill-card__title">Artificial Intelligence</h3>
+            <p class="skill-card__text">
+              Curiosity around generative workflows, prompt design, intelligent user
+              experiences, and practical AI concepts.
+            </p>
+          </article>
+
+          <article class="skill-card skill-card--wide reveal" data-spotlight>
+            <div class="skill-card__wide-inner">
+              <img src="assets/icons/ui-ux.svg" alt="" class="skill-card__icon" width="56" height="56" loading="lazy" />
+              <div class="skill-card__wide-copy">
+                <div class="skill-card__wide-head">
+                  <h3 class="skill-card__title">UI/UX Design</h3>
+                  <span class="skill-card__tag">Visual Craft</span>
+                </div>
+                <p class="skill-card__text">
+                  Visual hierarchy, typographic rhythm, color harmony, accessibility-first
+                  contrast, and crafting digital surfaces that feel calm, modern, and intuitive
+                  across every screen size.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. PROJECTS
+         Filterable showcase with concept disclaimers, hover lift,
+         and interactive concept preview modal.
+         ========================================================= -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow">03 / Selected Work</span>
+            <h2 class="section-title" id="projects-title">
+              Projects &amp; <span class="text-gradient">concepts.</span>
+            </h2>
+            <p class="section-subtitle">
+              Featured builds and ideas currently in progress — sample items are clearly
+              marked as concepts until live repository links are connected.
+            </p>
+          </div>
+
+          <!-- Interactive category filter buttons -->
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
+            <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI Concept</button>
+            <button type="button" class="filter-btn" data-filter="creative" aria-pressed="false">Creative Lab</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Featured Concept: OUTFITLY -->
+          <article class="project-card project-card--featured reveal" data-category="ai web">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-outfitly.jpg"
+                alt="Editorial concept mockup of OUTFITLY, an AI-powered fashion styling platform"
+                class="project-card__img"
+                loading="lazy"
+              />
+              <span class="concept-badge">
+                <span class="concept-badge__dot" aria-hidden="true"></span>
+                Concept Showcase
+              </span>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-index">01</span>
+                <span class="project-type">AI &amp; Product Concept</span>
+              </div>
+              <h3 class="project-card__title">OUTFITLY</h3>
+              <p class="project-card__text">
+                An AI-powered fashion styling platform concept exploring personalized outfit
+                curation, harmonious color-palette matching, wardrobe organization, and
+                mood-driven lookbooks inside a serene editorial interface.
+              </p>
+
+              <ul class="tech-list" aria-label="Technologies planned">
+                <li>UI/UX Design</li>
+                <li>AI Styling Concept</li>
+                <li>HTML5 &amp; CSS3</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--primary btn--sm js-open-modal"
+                  data-project="outfitly"
+                >
+                  Concept Preview
+                </button>
+                <a
+                  href="#contact"
+                  class="project-link"
+                  aria-label="OUTFITLY GitHub link placeholder"
+                  title="Concept — GitHub repository link coming soon"
+                >
+                  GitHub (Soon)
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a
+                  href="#contact"
+                  class="project-link"
+                  aria-label="OUTFITLY Live Demo placeholder"
+                  title="Concept — Live demo coming soon"
+                >
+                  Live Demo (Soon)
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Personal Portfolio -->
+          <article class="project-card reveal" data-category="web">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-portfolio.jpg"
+                alt="Dark lavender glass UI showcase representing the MSV Personal Portfolio concept"
+                class="project-card__img"
+                loading="lazy"
+              />
+              <span class="concept-badge">
+                <span class="concept-badge__dot" aria-hidden="true"></span>
+                Concept &middot; Live Here
+              </span>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-index">02</span>
+                <span class="project-type">Web Design &amp; Frontend</span>
+              </div>
+              <h3 class="project-card__title">Personal Portfolio</h3>
+              <p class="project-card__text">
+                The MSV. digital identity — crafted from scratch with pure HTML5, CSS3,
+                and vanilla JavaScript. Features dual dark/light theming, fluid typography,
+                scroll reveals, ambient canvas particles, and zero build dependencies.
+              </p>
+
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>Vanilla JS</li>
+                <li>Responsive UI</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm js-open-modal"
+                  data-project="portfolio"
+                >
+                  Details
+                </button>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-link" title="Concept — replace with your GitHub repo link">
+                  GitHub (Soon)
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a href="#home" class="project-link">
+                  Live View
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Creative Web Experiments -->
+          <article class="project-card reveal" data-category="creative web">
+            <div class="project-card__media">
+              <img
+                src="assets/images/project-experiments.jpg"
+                alt="Abstract luminous lavender ribbons and particle waves representing Creative Web Experiments"
+                class="project-card__img"
+                loading="lazy"
+              />
+              <span class="concept-badge">
+                <span class="concept-badge__dot" aria-hidden="true"></span>
+                Concept Showcase
+              </span>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="project-index">03</span>
+                <span class="project-type">Creative Coding Lab</span>
+              </div>
+              <h3 class="project-card__title">Creative Web Experiments</h3>
+              <p class="project-card__text">
+                A sandbox concept dedicated to interactive UI micro-studies — luminous
+                cursor spotlights, kinetic typography tests, glassmorphic cards, CSS motion
+                curves, and lightweight canvas visuals.
+              </p>
+
+              <ul class="tech-list" aria-label="Technologies explored">
+                <li>Canvas API</li>
+                <li>CSS Motion</li>
+                <li>JavaScript</li>
+                <li>UI/UX</li>
+              </ul>
+
+              <div class="project-card__actions">
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm js-open-modal"
+                  data-project="experiments"
+                >
+                  Details
+                </button>
+                <a href="#contact" class="project-link" title="Concept — GitHub repository link coming soon">
+                  GitHub (Soon)
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a href="#contact" class="project-link" title="Concept — Live demo coming soon">
+                  Live Demo (Soon)
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14 14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects-note reveal">
+          <span class="projects-note__dot" aria-hidden="true"></span>
+          Note: All sample entries above are presented as <strong>concepts</strong> until
+          actual repository and deployment URLs are added.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. EXPERIENCE & EDUCATION
+         Editable timeline structure with honest placeholder items.
+         No invented qualifications or employment history.
+         ========================================================= -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Journey</span>
+          <h2 class="section-title" id="experience-title">
+            Experience &amp; <span class="text-gradient">education.</span>
+          </h2>
+          <p class="section-subtitle">
+            An editable timeline ready for your real academic milestones, roles,
+            certifications, and achievements — replace the placeholder copy below in
+            <code>index.html</code>.
+          </p>
+        </div>
+
+        <ol class="timeline" aria-label="Experience and education placeholder timeline">
+          <!-- Placeholder Entry 1 -->
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <span class="timeline__date">[Year – Year]</span>
+                <span class="placeholder-pill">Editable Placeholder</span>
+              </div>
+              <h3 class="timeline__title">Add Your Education / Degree Title</h3>
+              <p class="timeline__org">[Institution / University Name &middot; Location]</p>
+              <p class="timeline__text">
+                Use this slot to share your academic background, relevant coursework,
+                student projects, or key focus areas once you're ready to publish.
+              </p>
+            </div>
+          </li>
+
+          <!-- Placeholder Entry 2 -->
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <span class="timeline__date">[Month Year – Present]</span>
+                <span class="placeholder-pill">Editable Placeholder</span>
+              </div>
+              <h3 class="timeline__title">Add Experience, Internship, or Volunteer Role</h3>
+              <p class="timeline__org">[Organization / Team Name &middot; Remote or City]</p>
+              <p class="timeline__text">
+                Highlight real responsibilities, tools used, collaborative work, or
+                meaningful outcomes you contributed to. Keep descriptions crisp and
+                impact-focused.
+              </p>
+            </div>
+          </li>
+
+          <!-- Placeholder Entry 3 -->
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <div class="timeline__head">
+                <span class="timeline__date">[Year]</span>
+                <span class="placeholder-pill">Editable Placeholder</span>
+              </div>
+              <h3 class="timeline__title">Add Certifications, Workshops &amp; Milestones</h3>
+              <p class="timeline__org">[Platform / Event Name]</p>
+              <p class="timeline__text">
+                Showcase completed courses, hackathons, design challenges, or self-guided
+                AI and web development learning milestones here.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT
+         Friendly CTA, direct channels, copy-email action, resume
+         download link, and mailto-powered contact form.
+         ========================================================= -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+          <!-- Left: friendly call-to-action + direct links -->
+          <div class="contact__info reveal">
+            <span class="section-eyebrow">05 / Get In Touch</span>
+            <h2 class="section-title" id="contact-title">
+              Let's build something <span class="text-gradient">memorable together.</span>
+            </h2>
+            <p class="contact__lead">
+              Have an idea, a collaboration opportunity, or simply want to say hello?
+              My inbox is always open for thoughtful conversations around creative web
+              development, design, and AI.
+            </p>
+
+            <!-- Direct contact cards -->
+            <div class="contact-channels">
+              <div class="channel-card">
+                <div class="channel-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.7" />
+                    <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="channel-card__body">
+                  <span class="channel-card__label">Email (Placeholder)</span>
+                  <a href="mailto:hello@example.com" class="channel-card__value" id="emailAddress">hello@example.com</a>
+                </div>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  id="copyEmailBtn"
+                  data-email="hello@example.com"
+                  aria-label="Copy email address"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="channel-card channel-card--link">
+                <div class="channel-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="channel-card__body">
+                  <span class="channel-card__label">GitHub</span>
+                  <span class="channel-card__value">github.com/your-username</span>
+                </div>
+                <span class="channel-card__arrow" aria-hidden="true">&nearr;</span>
+              </a>
+
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="channel-card channel-card--link">
+                <div class="channel-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M8 10.5v6M8 7.5v.01M12 16.5v-3.5a2.3 2.3 0 0 1 4.6 0v3.5M12 10.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="channel-card__body">
+                  <span class="channel-card__label">LinkedIn</span>
+                  <span class="channel-card__value">linkedin.com/in/your-profile</span>
+                </div>
+                <span class="channel-card__arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+
+            <div class="contact__resume">
+              <a href="resume.pdf" class="btn btn--secondary btn--sm" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3v9.5M6.5 9 10 12.5 13.5 9M4 15.5h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Resume Placeholder (PDF)</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: accessible contact form using mailto: -->
+          <div class="contact-form-wrap reveal reveal--delay">
+            <form class="contact-form" id="contactForm" novalidate>
+              <h3 class="contact-form__title">Send a message</h3>
+              <p class="contact-form__note">
+                Submitting opens your default email client with your message pre-filled.
+              </p>
+
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input
+                  type="text"
+                  id="senderName"
+                  name="name"
+                  placeholder="Alex Jordan"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="senderEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="senderEmail"
+                  name="email"
+                  placeholder="alex@example.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="messageSubject">Subject</label>
+                <input
+                  type="text"
+                  id="messageSubject"
+                  name="subject"
+                  placeholder="Project idea or collaboration"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="messageBody">Message</label>
+                <textarea
+                  id="messageBody"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell me a little about what you have in mind..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full">
+                <span>Compose Email</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M17.5 2.5 9 11M17.5 2.5l-5.5 15-3-6.5L2.5 8l15-5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER
+       MSV. branding, navigation links, socials, copyright year,
+       and smooth back-to-top button.
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="brand" aria-label="MSV Home">
+          <span class="brand__text">MSV</span><span class="brand__dot">.</span>
+        </a>
+        <p class="footer__tagline">Milu Sara Varghese &mdash; Designed &amp; built with curiosity.</p>
+      </div>
+
+      <ul class="footer__nav" aria-label="Footer navigation">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="footer__socials">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-link social-link--sm" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.2a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.5 4.9.4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="social-link social-link--sm" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
+            <path d="M8 10.5v6M8 7.5v.01M12 16.5v-3.5a2.3 2.3 0 0 1 4.6 0v3.5M12 10.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="mailto:hello@example.com" class="social-link social-link--sm" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6" />
+            <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="currentYear">2026</span> Milu Sara Varghese (MSV.). All rights reserved.</p>
+      <a href="#home" class="footer__top-link">
+        <span>Back to top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Scroll back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <!-- Accessible Project Concept Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img id="modalImage" src="assets/images/project-outfitly.jpg" alt="" />
+        <span class="concept-badge" id="modalBadge">Concept Showcase</span>
+      </div>
+
+      <div class="modal-body">
+        <p class="project-type" id="modalCategory">Concept</p>
+        <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        <p class="modal-text" id="modalDescription"></p>
+
+        <h4 class="modal-subhead">Planned Highlights</h4>
+        <ul class="modal-highlights" id="modalHighlights"></ul>
+
+        <ul class="tech-list" id="modalTags"></ul>
+
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn--primary btn--sm" id="modalCta">Discuss This Concept</a>
+          <button type="button" class="btn btn--secondary btn--sm" id="modalDismiss">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js" defer></script>
+</body>
+</html>

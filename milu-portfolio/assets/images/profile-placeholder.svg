@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 680" width="560" height="680" fill="none">
+  <defs>
+    <linearGradient id="bg-hero" x1="0" y1="0" x2="560" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19132d"/>
+      <stop offset="48%" stop-color="#100c20"/>
+      <stop offset="100%" stop-color="#090710"/>
+    </linearGradient>
+    <radialGradient id="aura-1" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="aura-2" cx="20%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e9d5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring-g" x1="120" y1="120" x2="440" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="silhouette" x1="280" y1="210" x2="280" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="text-g" x1="150" y1="290" x2="410" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="55%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#c4b5fd" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="560" height="680" rx="36" fill="url(#bg-hero)"/>
+  <rect width="560" height="680" rx="36" fill="url(#dots)"/>
+  <rect width="560" height="680" rx="36" fill="url(#aura-1)"/>
+  <rect width="560" height="680" rx="36" fill="url(#aura-2)"/>
+
+  <!-- Editorial arched aperture -->
+  <path d="M96 310c0-101.6 82.4-184 184-184s184 82.4 184 184v250H96V310z" fill="#120d23" fill-opacity="0.5" stroke="url(#ring-g)" stroke-width="1.2"/>
+
+  <!-- Orbital rings -->
+  <circle cx="280" cy="306" r="142" stroke="url(#ring-g)" stroke-width="1" stroke-dasharray="5 9" stroke-opacity="0.65"/>
+  <circle cx="280" cy="306" r="108" stroke="#e9d5ff" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Abstract minimalist silhouette contour (stylized editorial placeholder) -->
+  <circle cx="280" cy="272" r="58" fill="url(#silhouette)"/>
+  <path d="M138 560c14-92 68-152 142-152s128 60 142 152" fill="url(#silhouette)"/>
+
+  <!-- Monogram centerpiece -->
+  <text x="280" y="330" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="76" font-weight="700" letter-spacing="-3" fill="url(#text-g)">MSV.</text>
+
+  <!-- Minimal corner registration marks -->
+  <path d="M40 64V40h24M520 64V40h-24M40 616v24h24M520 616v24h-24" stroke="#c4b5fd" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Tiny sparkle accents -->
+  <path d="M424 176l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9z" fill="#e9d5ff" fill-opacity="0.8"/>
+  <path d="M138 418l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" fill="#a78bfa" fill-opacity="0.7"/>
+
+  <!-- Subtle bottom metadata line -->
+  <rect x="176" y="592" width="208" height="32" rx="16" fill="#0d0a19" fill-opacity="0.72" stroke="#c4b5fd" stroke-opacity="0.22"/>
+  <text x="280" y="613" text-anchor="middle" font-family="DM Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="500" letter-spacing="1.6" fill="#c4b5fd">PORTRAIT PLACEHOLDER</text>
+</svg>
