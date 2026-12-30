@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | MSV.</title>
+  <link rel="icon" type="image/svg+xml" href="/portfolio/assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at 70% 20%, rgba(139, 92, 246, 0.22), transparent 55%), #08070d;
+      color: #f5f3ff;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 480px;
+      padding: 2.75rem 2.25rem;
+      border-radius: 24px;
+      border: 1px solid rgba(196, 181, 253, 0.18);
+      background: rgba(18, 14, 30, 0.7);
+      backdrop-filter: blur(18px);
+    }
+    .brand {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+    .brand span { color: #a78bfa; }
+    .code {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(3.5rem, 12vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(125deg, #f5f3ff, #c4b5fd 45%, #8b5cf6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+    p { color: #b9b1d1; line-height: 1.6; margin-bottom: 1.75rem; }
+    a.btn {
+      display: inline-block;
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      color: #ffffff;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 180ms ease;
+    }
+    a.btn:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">MSV<span>.</span></div>
+    <div class="code">404</div>
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or has moved. Head back to the portfolio homepage.</p>
+    <a href="/portfolio/" class="btn">Back to Portfolio</a>
+  </main>
+</body>
+</html>
